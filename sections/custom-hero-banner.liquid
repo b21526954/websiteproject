@@ -1,0 +1,61 @@
+<section id="closets-hero-{{ section.id }}" class="closets-hero">
+<div class="hero-inner">
+{% if section.settings.heading != blank %}
+<h1 class="hero-heading">{{ section.settings.heading }}</h1>
+{% endif %}
+
+
+{% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+<a class="hero-cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+{% endif %}
+</div>
+
+
+<style>
+#shopify-section-{{ section.id }} .closets-hero {
+position: relative;
+width: 100%;
+min-height: {{ section.settings.height }}vh;
+display: grid;
+place-items: center;
+background: {% if section.settings.bg_image %}url({{ section.settings.bg_image | image_url: width: 3000 }}){% else %}linear-gradient(135deg,#efefef,#ddd){% endif %} center/cover no-repeat;
+overflow: hidden;
+}
+#shopify-section-{{ section.id }} .closets-hero::before{
+content: "";
+position:absolute;inset:0;
+background: rgba(0,0,0,{{ section.settings.overlay | divided_by: 100.0 }});
+}
+#shopify-section-{{ section.id }} .hero-inner{ position:relative; z-index:1; text-align:center; padding: 1rem; }
+#shopify-section-{{ section.id }} .hero-heading{
+margin:0 0 1.25rem; line-height:1.1; font-weight:600;
+color: #ffffff; font-size: clamp(28px, 5vw, 44px);
+text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+#shopify-section-{{ section.id }} .hero-cta{
+display:inline-block; padding: .9rem 1.4rem; border-radius: 12px;
+background:#c87435; color:#fff; text-decoration:none; font-weight:600;
+box-shadow: 0 8px 20px rgba(0,0,0,.25);
+transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+#shopify-section-{{ section.id }} .hero-cta:hover{ transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.3); background:#b9652b; }
+</style>
+</section>
+
+
+{% schema %}
+{
+"name": "Custom hero banner",
+"tag": "section",
+"class": "section-closets-hero",
+"settings": [
+{"type":"image_picker","id":"bg_image","label":"Background image"},
+{"type":"text","id":"heading","label":"Heading","default":"Custom Closets"},
+{"type":"text","id":"cta_label","label":"Button label","default":"Start Designing With Us"},
+{"type":"url","id":"cta_link","label":"Button link"},
+{"type":"range","id":"overlay","label":"Dark overlay (0–80%)","default":35,"min":0,"max":80,"step":1},
+{"type":"range","id":"height","label":"Hero height (vh)","default":48,"min":32,"max":80,"step":2}
+],
+"presets": [{"name":"Custom hero banner"}]
+}
+{% endschema %}
